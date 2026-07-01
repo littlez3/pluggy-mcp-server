@@ -292,6 +292,13 @@ app.post("/mcp", async (req, res) => {
   }
 });
 
+app.post("/webhook", (req, res) => {
+  const b = (req.body || {}) as Record<string, unknown>;
+  const evt = (b.event || b.eventType || "unknown") as string;
+  console.error("[webhook] Pluggy event:", evt, JSON.stringify(b).slice(0, 500));
+  res.status(200).json({ received: true });
+});
+
 const port = parseInt(process.env.PORT || "3000", 10);
 app.listen(port, () => {
   console.error(`pluggy-mcp-server ouvindo em http://0.0.0.0:${port}/mcp`);
